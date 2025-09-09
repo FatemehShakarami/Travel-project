@@ -1,0 +1,56 @@
+@mixin itemCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin backgroundWithGradiant($url : "") {
+  background-image: linear-gradient(
+    to right bottom,
+    rgba($primary-color-light, 0.8),
+    rgba($primary-color-dark, 0.8)
+  ),
+  url($url);
+
+background-position: top;
+background-size: cover;
+background-repeat: no-repeat
+}
+@mixin textwithgradiant
+{background-image:linear-gradient(  to right  ,$primary-color-light, $primary-color-dark);
+  color:transparent;
+  -webkit-background-clip: text;}
+
+@mixin responsive($breakePoint) {
+  @if $breakePoint == mobile {
+    @media only screen and (max-width: 600px) {
+      @content;
+    }
+  }
+
+  @if $breakePoint == tablte {
+    @media only screen and (max-width: 900px) {
+      @content;
+    }
+  }
+
+  @if $breakePoint == tablte-land{
+    @media only screen and (max-width: 1200px) {
+      @content;
+    }
+  }
+
+  @if $breakePoint == laptop {
+    @media only screen and (min-width:1201) and (max-width: 1799px) {
+      @content;
+    }
+  }
+
+  @if $breakePoint == desctob {
+    @media only screen and (min-width: 1800px) {
+      @content;
+    
+  }
+}
+}

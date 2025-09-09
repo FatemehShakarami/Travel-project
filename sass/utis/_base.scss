@@ -1,0 +1,59 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "layto" , sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+}
+.container{
+  max-width: 1400px;
+  position: relative;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+html{font-size: 12px;
+  @include responsive(mobile) {
+    font-size: 10px;
+  }
+  @include responsive(tablte) {
+    font-size: 8px;
+  } @include responsive(tablte-land) {
+    font-size: 9px;
+  }
+  @include responsive(laptop) {
+    font-size: 10px;
+  }
+
+  @include responsive(desctob) {
+    font-size: 12px;
+  }
+}
+.secondry-title{
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-block;
+  letter-spacing: .2rem;
+  transition: all .2s;
+  @include textwithgradiant;
+
+&:hover{
+  text-shadow: 20px 16px 32px rgba($color: $color-black , $alpha: .3);
+  transform: scale(1.1) skewY(2deg) skewX(15deg);
+}
+
+
+@include responsive(laptop){
+  font-size:1.7rem
+}
+@include responsive(tablte-land){
+  font-size:1.5rem
+}
+@include responsive(mobile){
+  font-size:1.5rem
+}
+}

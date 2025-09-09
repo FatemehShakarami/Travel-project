@@ -1,0 +1,280 @@
+.about-us {
+  padding: 10rem 0;
+  &__title {
+    text-align: center;
+  }
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 6rem 0;
+    @include responsive(tablte) {
+      display: block;
+    }
+    &-left {
+      padding-right: 8rem;
+      h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: $color-gray-dark;
+        margin: 2rem 0;
+      }
+      p {
+        font-size: 1.6rem;
+        color: $color-gray-dark;
+        margin-bottom: 4rem;
+      }
+    }
+  }
+  &__content-right {
+    position: relative;
+
+    &__images {
+      @include responsive(tablte) {
+        margin-top: 4rem;
+      }
+      img {
+        width: 55%;
+        position: absolute;
+        z-index: 10;
+        transition: all 0.2s;
+        box-shadow: 0 1.5rem 3rem rgba($color-black, 0.2);
+        outline-offset: 0.7rem;
+        border-radius: 2px;
+        @include responsive(tablte) {
+          width: 33.33%;
+        }
+
+        &:hover {
+          z-index: 20;
+          transform: scale(1.05) translateY(-0.5rem);
+          outline: 0.8rem solid $primary-color;
+        }
+      }
+      .img-1 {
+        top: -2rem;
+        left: 0;
+        @include responsive(tablte) {
+          left: 0;
+          top: 0;
+        }
+        @include responsive(mobile) {
+          left: 0;
+          top: 0;
+        }
+      }
+      .img-2 {
+        top: 2rem;
+        left: 20rem;
+        @include responsive(tablte) {
+          left: 24rem;
+          top: -2rem;
+        }
+        @include responsive(mobile) {
+          left: 10rem;
+          top: -2rem;
+        }
+      }
+      .img-3 {
+        top: 15rem;
+        left: 20%;
+        @include responsive(tablte) {
+          left: 48rem;
+          top: 0;
+        }
+        @include responsive(mobile) {
+          left: 20rem;
+          top: 0;
+        }
+      }
+    }
+  }
+}
+.feature {
+  padding: 20rem 0;
+  margin-bottom: 20rem;
+  @include backgroundWithGradiant("../../assents/img/nat-4.jpg");
+  transform: skewy(-7deg);
+  & > * {
+    transform: skewY(7deg);
+  }
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 0 5rem;
+    @include responsive(tablte) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem 5rem;
+    }
+    @include responsive(mobile) {
+      grid-template-columns: repeat(1, 1fr);
+      grid-gap: 2rem 5rem;
+    }
+  }
+
+  &__cards {
+    background-color: rgb(255 255 255 / 80%);
+    padding: 3rem;
+    text-align: center;
+    color: $color-gray-dark;
+  }
+  &__title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 2rem 0;
+  }
+  &__icon {
+    font-size: 6rem;
+    display: inline-block;
+    margin: 0 0 1rem 0;
+    @include textwithgradiant;
+  }
+  &__text {
+    font-size: 1.4rem;
+    color: $color-gray-dark;
+    line-height: 1.7;
+  }
+}
+.pricing {
+  padding-bottom: 20rem;
+
+  &__title {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6rem;
+    @include responsive(tablte) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem 5rem;
+    }
+    @include responsive(mobile) {
+      grid-template-columns: repeat(1, 1fr);
+      grid-gap: 2rem 5rem;
+    }
+  }
+  &__btn {
+    text-align: center;
+    margin-top: 7rem;
+  }
+}
+.stories {
+  position: relative;
+  padding: 15rem 0;
+  .bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0.2;
+    &__content {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10rem;
+    div {
+      font-size: 3.5rem;
+    }
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  &__card {
+    width: 75%;
+    display: grid;
+    grid-template-columns: 200px auto;
+    background-color: rgba($white-color, 0.8);
+    padding: 6rem;
+    transform: skewX(-12deg);
+    margin-bottom: 7rem;
+
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: $color-gray-dark;
+
+      @include responsive(mobile){
+        width: 90%;
+        grid-template-columns: 1fr auto;
+        transform: skewX(0deg);
+      }
+      
+      @include responsive(tablte) {
+        grid-template-columns: 150px auto;
+      }
+
+      &--title {
+        text-transform: uppercase;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+      }
+      &--text {
+        font-size: 1.5rem;
+        line-height: 2.2rem;
+      }
+    }
+    & > * {
+      transform: skewX(12deg);
+
+      @include responsive(mobile){
+      
+        transform: skewX(0deg);
+      }
+    }
+
+    &__avatar {
+      width: 15rem;
+      height: 15rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 50%;
+@include responsive(mobile){
+  
+}
+      &__img {
+        height: 100%;
+        transform: translate(-40px, 0px) scale(1.5);
+        transition: all 0.5s;
+      }
+      &__caption {
+        font-size: 2rem;
+        font-weight: 400;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -30%);
+        color: #fff;
+        align-items: center;
+        width: 33%;
+        margin: 0 auto;
+        opacity: 0;
+        transition: all 0.5;
+      }
+    }
+    &:hover &__avatar__caption {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
+    &:hover &__avatar img {
+      transform: translate(-40px, 0px) scale(1);
+      filter: blur(3px) brightness(80%);
+    }
+  }
+}
